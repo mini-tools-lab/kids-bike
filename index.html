@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>子どもの自転車サイズ診断ツール｜身長・股下からぴったりのインチを提案</title>
+<meta name="description" content="子どもの自転車選びで迷ったら。身長・股下・乗る経験・使い方を選ぶだけで、ぴったりのインチ（サイズ）がわかります。今乗っている自転車がまだ合っているかのチェックもできます。登録不要・無料。">
+<link rel="canonical" href="https://mini-tools-lab.github.io/kids-bike/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="子どもの自転車サイズ診断ツール">
+<meta property="og:title" content="子どもの自転車サイズ診断ツール｜身長・股下からぴったりのインチを提案">
+<meta property="og:description" content="身長・股下・乗る経験・使い方から、子どもの自転車のぴったりのインチを診断できます。手持ちの自転車のサイズチェックもできます。登録不要・無料。">
+<meta property="og:url" content="https://mini-tools-lab.github.io/kids-bike/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="子どもの自転車サイズ診断ツール">
+<meta name="twitter:description" content="身長・股下・乗る経験・使い方から、子どもの自転車のぴったりのインチを診断できます。">
+<style>
+:root{
+--bg:#f0f9fa; --surface:#ffffff; --surface2:#e6f4f6; --text:#12303a; --muted:#5b7a82; --line:#d3e6e9;
+--primary:#0e7490; --primary-dark:#155e75; --primary-soft:#cffafe; --accent:#b45309; --accent-soft:#fef3c7;
+--ok:#15803d; --radius:18px; --shadow:0 4px 24px rgba(14,116,144,.08);
+}
+@media (prefers-color-scheme: dark){
+:root{ --bg:#0f1e23; --surface:#16282d; --surface2:#1d343a; --text:#e6f4f6; --muted:#9db8bd; --line:#2e4a51; --primary:#22d3ee; --primary-dark:#22d3ee; --primary-soft:#164e63; --accent:#fbbf24; --accent-soft:#3a2f14; --shadow:0 4px 24px rgba(0,0,0,.35);}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;line-height:1.6}
+button,input,select{font:inherit;min-height:44px}
+h1,h2{font-family:"Hiragino Maru Gothic ProN","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;font-weight:700;line-height:1.3;margin:0}
+.wrap{max-width:980px;margin:0 auto;padding:20px 16px 48px}
+.hero{padding:8px 2px 18px}
+.hero h1{font-size:32px;font-weight:900;letter-spacing:.02em}
+.hero h1 span{color:var(--primary)}
+.hero p{color:var(--muted);margin:8px 0 0;font-size:15px;max-width:640px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.card h2{font-size:18px;display:flex;align-items:center;gap:8px}
+.num{width:28px;height:28px;border-radius:50%;background:var(--primary-soft);color:var(--primary);display:inline-flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.hint{font-size:13px;color:var(--muted);margin:6px 0 12px}
+.field{margin-bottom:14px}
+.field label{font-size:13px;font-weight:700;display:block;margin-bottom:5px}
+select,input{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface);color:var(--text);width:100%}
+select:focus,input:focus{outline:2px solid var(--primary);outline-offset:1px;border-color:transparent}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:center}
+th{background:var(--surface2)}
+td:first-child,th:first-child{text-align:left;font-weight:700}
+.res{margin-top:6px;border-top:1px dashed var(--line);padding-top:10px}
+.res dl{margin:0}
+.res .row{display:flex;justify-content:space-between;align-items:baseline;padding:5px 0;font-size:14px}
+.res dt{color:var(--muted)}
+.res dd{margin:0;font-weight:700}
+.res .row.big{border-top:1px solid var(--line);margin-top:6px;padding-top:10px}
+.res .row.big dt{color:var(--text);font-weight:700;font-size:15px}
+.res .row.big dd{font-size:24px;font-weight:900;color:var(--primary)}
+.result{margin-top:16px;background:var(--primary);color:#fff;border-radius:20px;padding:22px;box-shadow:var(--shadow);text-align:center}
+@media(prefers-color-scheme:dark){.result{background:#155e75}}
+.result .r-label{font-size:14px;font-weight:700;opacity:.95}
+.result .r-amount{font-size:34px;font-weight:900;line-height:1.3;margin:4px 0}
+.result .r-note{margin-top:12px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:12px 14px;font-size:14px;text-align:left}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{border:1.5px solid var(--primary);color:var(--primary);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:700;background:var(--surface)}
+.chip.dim{border-color:var(--line);color:var(--muted);font-weight:400}
+.note{font-size:13px;color:var(--muted);margin-top:12px}
+.stack{margin-top:16px}
+footer{margin-top:28px;color:var(--muted);font-size:13px;text-align:center}
+footer a{color:var(--primary);font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+<h1>子どもの自転車<span>サイズ診断</span>ツール</h1>
+<p>「うちの子の身長だと、何インチの自転車？」に、身長・股下・乗る経験・使い方から答えます。今乗っている自転車がまだ合っているかどうかのチェックもできます。</p>
+</header>
+
+<section class="card" aria-labelledby="diag-h">
+<h2 id="diag-h"><span class="num">1</span>身長・股下から選ぶ</h2>
+<p class="hint">お子さまの身長と、乗る経験・使い方を選んでください。股下がわかると、サドルの高さの目安まで出ます。股下の測り方は<a href="guide.html">解説ページ</a>へ。</p>
+<div class="field">
+<label for="height">身長（cm）</label>
+<input id="height" type="number" inputmode="decimal" min="80" max="175" step="1" value="115">
+</div>
+<div class="field">
+<label for="inseam">股下（cm・わからなければ空欄でOK）</label>
+<input id="inseam" type="number" inputmode="decimal" min="30" max="95" step="1" placeholder="例：52">
+</div>
+<div class="field">
+<label for="experience">乗る経験</label>
+<select id="experience">
+<option value="beginner">はじめて・補助輪あり（ペダルに慣れていない）</option>
+<option value="normal" selected>ふつう（ペダルに慣れてきた）</option>
+<option value="confident">自信あり（バランスがとれて止まれる）</option>
+</select>
+</div>
+<div class="field">
+<label for="use">主な使い方</label>
+<select id="use">
+<option value="park" selected>公園・通園・お出かけ（近所中心）</option>
+<option value="school">通学・習い事（毎日・ある程度の距離）</option>
+<option value="both">どちらも（公園も通学も）</option>
+</select>
+</div>
+</section>
+
+<div class="result" id="result" aria-live="polite">
+<div class="r-label">おすすめのサイズ</div>
+<div class="r-amount" id="verdict">16インチ（身長105〜115cm）</div>
+<div class="r-note" id="verdict-note">身長115cm・ふつうの場合の目安です。適応身長は105〜115cmで、対象年齢は4〜6歳ごろです。</div>
+</div>
+
+<section class="card stack" aria-labelledby="detail-h">
+<h2 id="detail-h"><span class="num">2</span>診断の内訳</h2>
+<p class="hint">おすすめのサイズが、どう決まったかの内訳です。</p>
+<div class="res" aria-live="polite">
+<dl>
+<div class="row big"><dt>おすすめのサイズ</dt><dd id="mainSize">16インチ</dd></div>
+<div class="row"><dt>適応身長帯</dt><dd id="heightBand">105〜115cm</dd></div>
+<div class="row"><dt>対象年齢の目安</dt><dd id="ageBand">4〜6歳ごろ</dd></div>
+<div class="row"><dt>サドル最低高の目安</dt><dd id="saddleMin">股下を入れると表示されます</dd></div>
+<div class="row"><dt>股下からの判定</dt><dd id="inseamVerdict">股下を入れると表示されます</dd></div>
+<div class="row"><dt>長く乗れる目安</dt><dd id="yearsLeft">—</dd></div>
+</dl>
+</div>
+<p class="note" id="detail-note">16インチは、幼稚園・保育園の年長さんから小学校低学年まで、長く使える定番サイズです。1サイズ上・下とのちがいは下の比較で確かめられます。</p>
+<h2 style="margin-top:16px">1サイズ上・下との比較</h2>
+<p class="hint">おすすめのサイズの前後1サイズです。迷うときは、足つきの安心を優先して小さい方が失敗しにくいです。</p>
+<div class="chips" id="compare" aria-live="polite"><span class="chip dim">14インチ（身長95〜105cm）</span><span class="chip">16インチ（身長105〜115cm）</span><span class="chip dim">18インチ（身長110〜125cm）</span></div>
+</section>
+
+<div class="grid stack">
+<section class="card" aria-labelledby="check-h">
+<h2 id="check-h">手持ちの自転車をチェック</h2>
+<p class="hint">今乗っている自転車のインチ数と、お子さまの身長を選ぶと、まだ合っているかどうかの目安がわかります。</p>
+<div class="field">
+<label for="ownInch">今の自転車のサイズ（インチ）</label>
+<select id="ownInch">
+<option value="12">12インチ</option>
+<option value="14">14インチ</option>
+<option value="16" selected>16インチ</option>
+<option value="18">18インチ</option>
+<option value="20">20インチ</option>
+<option value="22">22インチ</option>
+<option value="24">24インチ</option>
+<option value="26">26インチ</option>
+</select>
+</div>
+<div class="field">
+<label for="ownHeight">身長（cm）</label>
+<input id="ownHeight" type="number" inputmode="decimal" min="80" max="175" step="1" value="115">
+</div>
+<div class="res" aria-live="polite">
+<dl>
+<div class="row big"><dt>判定</dt><dd id="checkVerdict">ちょうどいいサイズです</dd></div>
+<div class="row"><dt>適応身長帯</dt><dd id="checkBand">105〜115cm</dd></div>
+<div class="row"><dt>上限までの余裕</dt><dd id="checkRoom">あと0cmで上限です</dd></div>
+<div class="row"><dt>買い替えの目安</dt><dd id="checkYears">そろそろ買い替えどきです</dd></div>
+</dl>
+</div>
+<p class="note" id="check-note">身長が適応身長帯の上限に近づいてきたら、サドルを上げても膝が曲がりすぎる・ハンドルが窮屈になるなど、乗りづらさが出てきます。次のサイズもあわせて検討してください。</p>
+</section>
+
+<section class="card" aria-labelledby="table-h">
+<h2 id="table-h">サイズ別の早見表</h2>
+<p class="hint">診断の土台になっている目安です。インチはタイヤの直径で、数字が大きいほど車体も大きくなります。</p>
+<table>
+<tr><th>サイズ</th><th>身長</th><th>股下</th><th>年齢</th></tr>
+<tr><td>12インチ</td><td>85〜100cm</td><td>36〜43cm</td><td>2〜4歳</td></tr>
+<tr><td>14インチ</td><td>95〜105cm</td><td>38〜51cm</td><td>3〜5歳</td></tr>
+<tr><td>16インチ</td><td>105〜115cm</td><td>41〜56cm</td><td>4〜6歳</td></tr>
+<tr><td>18インチ</td><td>110〜125cm</td><td>44〜60cm</td><td>5〜7歳</td></tr>
+<tr><td>20インチ</td><td>120〜135cm</td><td>48〜64cm</td><td>5〜8歳</td></tr>
+<tr><td>22インチ</td><td>130〜145cm</td><td>53〜68cm</td><td>7〜9歳</td></tr>
+<tr><td>24インチ</td><td>135〜155cm</td><td>58〜71cm</td><td>7〜11歳</td></tr>
+<tr><td>26インチ</td><td>145〜165cm</td><td>64〜84cm</td><td>10歳〜</td></tr>
+</table>
+<p class="note">※ 18・22インチの股下の目安は、前後のサイズの公開ガイドからの補間です。メーカーやモデルによって適応身長・サドルの高さはちがうため、購入前にはその自転車の表示も確かめてください。</p>
+</section>
+</div>
+
+<section class="card stack" aria-labelledby="about-h">
+<h2 id="about-h">このツールについて</h2>
+<p class="hint">子どもの自転車は、年齢ではなく体格で選ぶのが基本です。診断は、自転車店や解説記事でよく使われる適応身長帯（12インチ85〜100cm・14インチ95〜105cm・16インチ105〜115cm・18インチ110〜125cm・20インチ120〜135cm・22インチ130〜145cm・24インチ135〜155cm・26インチ145〜165cm）を土台にしています。身長帯が重なる境目では、乗る経験で決めています。はじめて・ふつうなら足つきを優先して小さい方、自信ありなら大きい方をすすめています。股下がわかると、サドル最低高の目安（股下×0.88）と照らし合わせて、足つきの確認もできます。あくまで目安です。メーカーやモデルで適応身長・サドルの高さはちがうため、できればお店でまたがって確かめてください。</p>
+<p class="hint">入力した内容はどこにも送信されません。ブラウザの中だけで計算しています。</p>
+<p class="hint"><a href="guide.html">解説ページ：子どもの自転車サイズの選び方と失敗しないコツ</a>では、股下の測り方や重なり帯の選び方、補助輪・変速・ヘルメットのチェックポイントをまとめています。</p>
+</section>
+
+<footer>
+<p>子どもの自転車サイズ診断ツール｜<a href="guide.html">解説ページ</a>｜サイズ・身長は目安です。購入前にはお店の表示も確かめてください。</p>
+</footer>
+</div>
+
+<script>
+"use strict";
+// === CALC LOGIC START ===
+// サイズごとの基本データ。適応身長帯は日本の自転車店・解説記事でよく使われる
+// 表示の一致範囲。股下帯は公開ガイドの統合表（18・22インチは前後のサイズからの補間）。
+// ageMax が 13 の 26インチは「10歳〜」として表示する。
+var SIZES = [
+  { inch: 12, hMin: 85,  hMax: 100, iMin: 36, iMax: 43, ageMin: 2,  ageMax: 4 },
+  { inch: 14, hMin: 95,  hMax: 105, iMin: 38, iMax: 51, ageMin: 3,  ageMax: 5 },
+  { inch: 16, hMin: 105, hMax: 115, iMin: 41, iMax: 56, ageMin: 4,  ageMax: 6 },
+  { inch: 18, hMin: 110, hMax: 125, iMin: 44, iMax: 60, ageMin: 5,  ageMax: 7 },
+  { inch: 20, hMin: 120, hMax: 135, iMin: 48, iMax: 64, ageMin: 5,  ageMax: 8 },
+  { inch: 22, hMin: 130, hMax: 145, iMin: 53, iMax: 68, ageMin: 7,  ageMax: 9 },
+  { inch: 24, hMin: 135, hMax: 155, iMin: 58, iMax: 71, ageMin: 7,  ageMax: 11 },
+  { inch: 26, hMin: 145, hMax: 165, iMin: 64, iMax: 84, ageMin: 10, ageMax: 13 }
+];
+var MIN_HEIGHT = 80, MAX_HEIGHT = 175, MIN_INSEAM = 30, MAX_INSEAM = 95;
+var GROWTH_CM_PER_YEAR = 6;
+
+function clamp(n, lo, hi){ return Math.min(hi, Math.max(lo, n)); }
+function sizeByInch(n){ for (var i = 0; i < SIZES.length; i++) if (SIZES[i].inch === n) return SIZES[i]; return null; }
+function fmt(n){ return n.toLocaleString("ja-JP"); }
+function ageLabel(s){
+  return s.ageMax >= 13 ? s.ageMin + "歳〜" : s.ageMin + "〜" + s.ageMax + "歳ごろ";
+}
+// 上限までの身長の余裕から、あと何年くらい乗れるかの目安を出す（年間の伸び約6cm）。
+function yearsLeft(s, height){
+  var y = Math.round((s.hMax - height) / GROWTH_CM_PER_YEAR * 2) / 2;
+  return Math.max(0, y);
+}
+
+// 身長・股下・経験・使い方から推奨サイズを診断する。
+// 戻り値: { height, inseam|null, experience, use, main, smaller, larger,
+//   candidates, saddleMin|null, inseamVerdict, years, tooSmall, tooBig, notes[] }
+function diagnose(height, inseam, experience, use){
+  height = Number(height);
+  if (!isFinite(height)) height = 115;
+  height = clamp(Math.floor(height), MIN_HEIGHT, MAX_HEIGHT);
+  var inseamNum = null;
+  if (inseam !== "" && inseam !== null && inseam !== undefined){
+    inseamNum = Number(inseam);
+    if (isFinite(inseamNum)) inseamNum = clamp(Math.floor(inseamNum), MIN_INSEAM, MAX_INSEAM);
+    else inseamNum = null;
+  }
+  if (experience !== "beginner" && experience !== "confident") experience = "normal";
+  if (use !== "school" && use !== "both") use = "park";
+  // 身長帯に入るサイズを集める。帯に入らない身長は、端のサイズに寄せる。
+  var candidates = [];
+  for (var i = 0; i < SIZES.length; i++){
+    if (height >= SIZES[i].hMin && height <= SIZES[i].hMax) candidates.push(SIZES[i]);
+  }
+  var tooSmall = false, tooBig = false;
+  if (candidates.length === 0){
+    if (height < SIZES[0].hMin){ candidates = [SIZES[0]]; tooSmall = true; }
+    else { candidates = [SIZES[SIZES.length - 1]]; tooBig = true; }
+  }
+  // 重なり帯では経験度で決める。はじめて・ふつうは足つき優先で小さい方、
+  // 自信ありは大きい方（成長を見据える）。
+  var main = candidates[0];
+  if (candidates.length > 1 && experience === "confident") main = candidates[candidates.length - 1];
+  var idx = SIZES.indexOf(main);
+  var smaller = idx > 0 ? SIZES[idx - 1] : null;
+  var larger = idx < SIZES.length - 1 ? SIZES[idx + 1] : null;
+  // 股下からの判定。サドル最低高の目安は股下×0.88。
+  var saddleMin = null, inseamVerdict = null;
+  if (inseamNum !== null){
+    saddleMin = Math.round(inseamNum * 0.88);
+    if (inseamNum < main.iMin) inseamVerdict = "small";
+    else if (inseamNum > main.iMax) inseamVerdict = "big";
+    else inseamVerdict = "fit";
+  }
+  var years = yearsLeft(main, height);
+  var notes = [];
+  if (tooSmall) notes.push("身長がまだ12インチの適応身長帯（85cm〜）より小さいため、いちばん小さい12インチを表示しています。ストライダーなどのキックバイクから始めるのもおすすめです。");
+  if (tooBig) notes.push("身長が26インチの適応身長帯（〜165cm）を超えているため、いちばん大きい26インチを表示しています。大人用の小さめサイズ（24〜26インチの大人用や27インチ）も検討してください。");
+  if (candidates.length > 1 && experience !== "confident") notes.push("身長が2つのサイズの重なり帯に入っています。足つきの安心を優先して小さい方をすすめています。");
+  if (candidates.length > 1 && experience === "confident") notes.push("身長が2つのサイズの重なり帯に入っています。バランスに自信があるため、長く乗れる大きい方をすすめています。");
+  if (inseamVerdict === "small") notes.push("股下から見ると、推奨サイズは少し大きめかもしれません。サドルをいちばん低くしたとき、つま先がしっかり地面につくか、お店で確かめてください。");
+  if (inseamVerdict === "big") notes.push("股下から見ると、推奨サイズは少し小さめかもしれません。1サイズ上も検討してください。");
+  if (inseamVerdict === "fit") notes.push("股下から見ても、推奨サイズはちょうどいい範囲です。");
+  if (experience === "beginner" && main.inch >= 16) notes.push("はじめての自転車なら、補助輪つきで始めて、慣れたら外すのが安心です。");
+  if (experience === "beginner" && main.inch <= 14) notes.push("はじめての自転車なら、補助輪つきのモデルを選ぶと安心です。");
+  if (use === "school" || use === "both") notes.push("通学・習い事で使うなら、変速つき・ライト・カゴつきが便利です。20インチ以上なら3段変速つきのモデルが多くなります。");
+  if (main.inch >= 20 && experience === "confident") notes.push("20インチ以上では、坂道や向かい風の多い通学路なら3段以上の変速つきが便利です。");
+  return { height: height, inseam: inseamNum, experience: experience, use: use,
+    main: main, smaller: smaller, larger: larger, candidates: candidates,
+    saddleMin: saddleMin, inseamVerdict: inseamVerdict, years: years,
+    tooSmall: tooSmall, tooBig: tooBig, notes: notes };
+}
+// 手持ちの自転車のチェック。インチと身長から、まだ合っているかを判定する。
+// 戻り値: { valid, size, verdict, roomCm, years, note }
+function checkOwn(inch, height){
+  var s = sizeByInch(Number(inch));
+  if (!s) return { valid: false };
+  height = Number(height);
+  if (!isFinite(height)) height = 115;
+  height = clamp(Math.floor(height), MIN_HEIGHT, MAX_HEIGHT);
+  var verdict, roomCm, years, note;
+  if (height < s.hMin){
+    verdict = "まだ大きめです";
+    roomCm = s.hMin - height;
+    years = 0;
+    note = "身長が適応身長帯の下限より" + roomCm + "cm小さいため、まだ大きめです。サドルをいちばん低くして、つま先が地面につくか確かめてください。成長して身長が" + s.hMin + "cmを超えるころに、ちょうどよくなります。";
+  } else if (height > s.hMax){
+    verdict = "小さくなってきました";
+    roomCm = 0;
+    years = 0;
+    note = "身長が適応身長帯の上限を超えています。サドルを上げても膝が曲がりすぎたり、ハンドルが窮屈になったりするため、1サイズ上の買い替えを検討してください。";
+  } else {
+    verdict = "ちょうどいいサイズです";
+    roomCm = s.hMax - height;
+    years = yearsLeft(s, height);
+    note = years > 0
+      ? "身長は適応身長帯の範囲内です。あと約" + years + "年くらいは乗れそうです（年間の伸び約6cmでの目安）。"
+      : "身長は適応身長帯の範囲内ですが、上限に近づいています。次のサイズもあわせて検討してください。";
+  }
+  return { valid: true, size: s, verdict: verdict, roomCm: roomCm, years: years, note: note };
+}
+// === CALC LOGIC END ===
+
+function val(id){ return document.getElementById(id).value; }
+function sizeChip(s, main){
+  var label = s.inch + "インチ（身長" + s.hMin + "〜" + s.hMax + "cm）";
+  return main ? '<span class="chip">' + label + "</span>"
+              : '<span class="chip dim">' + label + "</span>";
+}
+function calc(){
+  var r = diagnose(val("height"), val("inseam"), val("experience"), val("use"));
+  document.getElementById("verdict").textContent =
+    r.main.inch + "インチ（身長" + r.main.hMin + "〜" + r.main.hMax + "cm）";
+  var expLabel = { beginner: "はじめて", normal: "ふつう", confident: "自信あり" }[r.experience] || "ふつう";
+  var useLabel = { park: "公園・通園・お出かけ", school: "通学・習い事", both: "公園も通学も" }[r.use] || "公園・通園・お出かけ";
+  var note = "身長" + r.height + "cm・" + expLabel + "・" + useLabel + "の場合の目安です。適応身長は" + r.main.hMin + "〜" + r.main.hMax + "cmで、対象年齢は" + ageLabel(r.main) + "です。";
+  if (r.notes.length) note += " " + r.notes.join(" ");
+  document.getElementById("verdict-note").textContent = note;
+  document.getElementById("mainSize").textContent = r.main.inch + "インチ";
+  document.getElementById("heightBand").textContent = r.main.hMin + "〜" + r.main.hMax + "cm";
+  document.getElementById("ageBand").textContent = ageLabel(r.main);
+  document.getElementById("saddleMin").textContent =
+    r.saddleMin === null ? "股下を入れると表示されます" : "約" + r.saddleMin + "cm（股下×0.88）";
+  document.getElementById("inseamVerdict").textContent =
+    r.inseamVerdict === null ? "股下を入れると表示されます"
+    : r.inseamVerdict === "fit" ? "ちょうどいい範囲です"
+    : r.inseamVerdict === "small" ? "少し大きめかもしれません"
+    : "少し小さめかもしれません";
+  document.getElementById("yearsLeft").textContent =
+    r.years > 0 ? "あと約" + r.years + "年" : "そろそろ上限です";
+  var detailNote;
+  if (r.main.inch === 16) detailNote = "16インチは、幼稚園・保育園の年長さんから小学校低学年まで、長く使える定番サイズです。1サイズ上・下とのちがいは下の比較で確かめられます。";
+  else if (r.tooSmall) detailNote = "身長がまだ小さい場合は、ペダルのないキックバイク（ストライダーなど）でバランス感覚を育ててから、12インチに進むのもおすすめです。";
+  else if (r.tooBig) detailNote = "26インチを超える身長では、大人用の自転車の小さいサイズも選択肢に入ります。フレームのサイズ表示もあわせて確かめてください。";
+  else detailNote = r.main.inch + "インチは" + r.main.hMin + "〜" + r.main.hMax + "cmの目安です。迷うときは足つきを優先して小さい方が安心です。";
+  document.getElementById("detail-note").textContent = detailNote;
+  var chips = "";
+  chips += r.smaller ? sizeChip(r.smaller, false) : '<span class="chip dim">これより小さいサイズはありません</span>';
+  chips += sizeChip(r.main, true);
+  chips += r.larger ? sizeChip(r.larger, false) : '<span class="chip dim">これより大きいサイズはありません</span>';
+  document.getElementById("compare").innerHTML = chips;
+  var b = checkOwn(val("ownInch"), val("ownHeight"));
+  if (!b.valid){
+    document.getElementById("checkVerdict").textContent = "—";
+    document.getElementById("checkBand").textContent = "—";
+    document.getElementById("checkRoom").textContent = "—";
+    document.getElementById("checkYears").textContent = "—";
+    document.getElementById("check-note").textContent = "サイズを正しく選んでください。";
+  } else {
+    document.getElementById("checkVerdict").textContent = b.verdict;
+    document.getElementById("checkBand").textContent = b.size.hMin + "〜" + b.size.hMax + "cm";
+    document.getElementById("checkRoom").textContent =
+      b.verdict === "ちょうどいいサイズです" ? "あと" + b.roomCm + "cmで上限です"
+      : b.verdict === "まだ大きめです" ? "下限まであと" + b.roomCm + "cm" : "上限を超えています";
+    document.getElementById("checkYears").textContent =
+      b.verdict === "ちょうどいいサイズです"
+        ? (b.years > 0 ? "あと約" + b.years + "年乗れそうです" : "そろそろ買い替えどきです")
+        : b.verdict === "まだ大きめです" ? "成長を待ってください" : "買い替えを検討してください";
+    document.getElementById("check-note").textContent = b.note;
+  }
+}
+["height","inseam","experience","use","ownInch","ownHeight"].forEach(function(id){
+  document.getElementById(id).addEventListener("input", calc);
+  document.getElementById(id).addEventListener("change", calc);
+});
+calc();
+</script>
+</body>
+</html>
